@@ -325,6 +325,14 @@ watchlist_match() {
   while IFS=$'\t' read -r name pattern; do
     [[ -n "$name" && -n "$pattern" ]] || continue
     if [[ "$text" =~ $pattern ]]; then
+      # Apple's CoreParsec / parsecd powers Siri and Spotlight suggestions;
+      # it is unrelated to the third-party Parsec remote-access application.
+      # Exclude only the Apple system component, not Parsec.app installations.
+      if [[ "$name" == "Parsec" ]] && [[ "$text" == *"/System/Library/PrivateFrameworks/CoreParsec.framework/"* ||
+          "$text" == *"/System/Library/LaunchAgents/com.apple.parsecd.plist"* ||
+          "$text" == *"com.apple.parsecd"* ]]; then
+        continue
+      fi
       MATCH_NAME="$name"
       return 0
     fi
