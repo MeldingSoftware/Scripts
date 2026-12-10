@@ -13,28 +13,28 @@ The Windows section contains PowerShell utilities for PC maintenance, troublesho
 
 ### Windows Tools
 
-| Tool | Version |
-|:--|:--:|
-| BitLocker Recovery Key | `1.0.1` |
-| DeBloater | `2.1.1` |
-| Fun Commands | `1.0.1` |
-| Group Policy Editor | `1.0.1` |
-| Installed Apps | `1.1.0` |
-| Largest Files | `1.1.0` |
-| Maintenance | `2.5.1` |
-| Media Player | `1.0.0` |
-| Melder | `2.3.0` |
-| Mouse Jiggler | `1.0.0` |
-| Network Fix | `1.2.0` |
-| OneDrive Backup | `1.3.0` |
-| Print Spooler Fix | `1.0.0` |
-| Repair Tool | `1.1.0` |
-| Start My Day | `1.6.0` |
-| System Info | `1.1.0` |
-| Threat Inspection | `2.4.0` |
-| Update Fix | `1.1.0` |
-| Wi-Fi Info | `1.0.0` |
-| Windows Security Fix | `1.1.0` |
+| Tool |
+|:--|
+| BitLocker Recovery Key |
+| DeBloater |
+| Fun Commands |
+| Group Policy Editor |
+| Installed Apps |
+| Largest Files |
+| Maintenance |
+| Media Player |
+| Melder |
+| Mouse Jiggler |
+| Network Fix |
+| OneDrive Backup |
+| Print Spooler Fix |
+| Repair Tool |
+| Start My Day |
+| System Info |
+| Threat Inspection |
+| Update Fix |
+| Wi-Fi Info |
+| Windows Security Fix |
 
 ### Windows Usage
 
@@ -60,20 +60,20 @@ After reopening Terminal, type `MeldingSoftware` anytime to open the Melding Sof
 
 ### macOS Tools
 
-| Tool | Version |
-|:--|:--:|
-| DeBloater | `1.1.0` |
-| Fun Commands | `1.1.0` |
-| Installed Apps | `1.0.0` |
-| Largest Files | `1.1.0` |
-| Maintenance | `1.2.0` |
-| Melder | `2.2.1` |
-| Print Spooler Fix | `1.0.0` |
-| Repair Tool | `1.1.0` |
-| System Info | `1.1.0` |
-| Threat Inspection | `1.0.0` |
-| Update Fix | `1.1.0` |
-| Wi-Fi Info | `1.0.0` |
+| Tool |
+|:--|
+| DeBloater |
+| Fun Commands |
+| Installed Apps |
+| Largest Files |
+| Maintenance |
+| Melder |
+| Print Spooler Fix |
+| Repair Tool |
+| System Info |
+| Threat Inspection |
+| Update Fix |
+| Wi-Fi Info |
 
 ---
 
