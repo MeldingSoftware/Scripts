@@ -1,90 +1,106 @@
 # Melding Software Scripts
 
-Free Windows and macOS scripts from **Melding Software** for maintenance, repairs, cleanup, diagnostics, software setup, security inspection, automation, and useful system tools.
+Free, open-source tools for Windows and macOS — built to simplify everyday computing, system maintenance, troubleshooting, and automation.
 
-🌐 **Website:** https://meldingsoftware.com  
-💻 **Website Repository:** https://github.com/MeldingSoftware/Website
+[![Website](https://img.shields.io/badge/Website-Melding%20Software-a7192a?style=flat-square)](https://meldingsoftware.com)
+[![Windows](https://img.shields.io/badge/Windows-PowerShell-0078D4?style=flat-square)](#windows-scripts)
+[![macOS](https://img.shields.io/badge/macOS-Shell-555555?style=flat-square)](#macos-scripts)
+[![License](https://img.shields.io/badge/License-MIT-a7192a?style=flat-square)](#license)
+
+## Contents
+
+- [Windows Scripts](#windows-scripts)
+- [macOS Scripts](#macos-scripts)
+- [Important Notes](#important-notes)
+- [License](#license)
 
 ---
 
 ## Windows Scripts
 
-The Windows section contains PowerShell utilities for PC maintenance, troubleshooting, repair, system information, cleanup, security inspection, backup, software setup, and everyday tasks.
+PowerShell utilities for system optimization, troubleshooting, security inspection, backup, software setup, and everyday tasks.
 
-### Windows Tools
+[Browse Windows Scripts](https://github.com/MeldingSoftware/Scripts/tree/main/Windows)
 
-| Tool |
-|:--|
-| BitLocker Recovery Key |
-| DeBloater |
-| Fun Commands |
-| Group Policy Editor |
-| Installed Apps |
-| Largest Files |
-| Maintenance |
-| Media Player |
-| Melder |
-| Mouse Jiggler |
-| Network Fix |
-| OneDrive Backup |
-| Print Spooler Fix |
-| Repair Tool |
-| Start My Day |
-| System Info |
-| Threat Inspection |
-| Update Fix |
-| Wi-Fi Info |
-| Windows Security Fix |
+### Available Tools
 
-### Windows Usage
+- BitLocker Recovery Key
+- DeBloater
+- Fun Commands
+- Group Policy Editor
+- Installed Apps
+- Largest Files
+- Maintenance
+- Media Player
+- Melder
+- Mouse Jiggler
+- Network Fix
+- OneDrive Backup
+- Print Spooler Fix
+- Repair Tool
+- Start My Day
+- System Info
+- Threat Inspection
+- Update Fix
+- Wi-Fi Info
+- Windows Security Fix
 
-Download the ZIP file for the tool you want, extract it, then run the included PowerShell script.
+### Getting Started
 
-Some tools require administrator permission depending on what they need to inspect, repair, install, remove, or change.
+1. Download the ZIP file for your preferred tool from the [Melding Software website](https://meldingsoftware.com) or the Windows scripts directory.
+2. Extract the ZIP file.
+3. Run the included PowerShell script using the provided launcher, where available.
+
+Some tools require administrator permissions depending on the operations they perform.
 
 ---
 
 ## macOS Scripts
 
-The Mac section contains shell scripts for macOS maintenance, troubleshooting, repair, system information, security inspection, application management, and Terminal utilities.
+Shell utilities for system maintenance, troubleshooting, repairs, security inspection, application management, and Terminal automation.
 
-### Install macOS Scripts
+[Browse macOS Scripts](https://github.com/MeldingSoftware/Scripts/tree/main/Mac)
 
-Copy and paste this command into Terminal to install the Melding Software macOS scripts:
+### Available Tools
+
+- DeBloater
+- Fun Commands
+- Installed Apps
+- Largest Files
+- Maintenance
+- Melder
+- Print Spooler Fix
+- Repair Tool
+- System Info
+- Threat Inspection
+- Update Fix
+- Wi-Fi Info
+
+### Getting Started
+
+Review the [installer source](https://github.com/MeldingSoftware/Scripts/blob/main/Mac/install.sh) before running the following command in Terminal:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/MeldingSoftware/Scripts/main/Mac/install.sh | bash
 ```
 
-After reopening Terminal, type `MeldingSoftware` anytime to open the Melding Software menu.
+Reopen Terminal, then enter the following command whenever you want to open the Melding Software menu:
 
-### macOS Tools
-
-| Tool |
-|:--|
-| DeBloater |
-| Fun Commands |
-| Installed Apps |
-| Largest Files |
-| Maintenance |
-| Melder |
-| Print Spooler Fix |
-| Repair Tool |
-| System Info |
-| Threat Inspection |
-| Update Fix |
-| Wi-Fi Info |
+```bash
+MeldingSoftware
+```
 
 ---
 
 ## Important Notes
 
-These scripts are provided as-is. Always review scripts before running them, especially scripts that modify system settings, clean files, repair system components, install software, or remove applications.
-
-Some antivirus programs may flag PowerShell or shell scripts because they automate system tasks. This does not necessarily mean a script is malicious, but you should still review the source before running it.
-
----
+- These scripts are provided as-is. Review the source before running any script, particularly those that modify settings, clean files, repair system components, or install or remove applications.
+- Antivirus software may flag PowerShell or shell scripts because they automate system tasks. A detection does not necessarily indicate malicious activity, but it should still be reviewed.
 
 ## License
 
-Melding Software is free and open source and is distributed under the **MIT License**.
+Melding Software is free and open source, distributed under the **MIT License**.
+
+---
+
+**Melding Software** · [Website](https://meldingsoftware.com) · [Website Repository](https://github.com/MeldingSoftware/Website)
