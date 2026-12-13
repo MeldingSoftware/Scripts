@@ -74,6 +74,7 @@ Shell utilities for system maintenance, troubleshooting, repairs, security inspe
 - Maintenance
 - Melder
 - Print Spooler Fix
+- [Recovery Assistant](Mac/Recovery_Assistant.sh) — standalone Terminal toolkit with embedded Data Transfer. [USB and online instructions](https://meldingsoftware.com/mac/recovery-assistant.html).
 - Repair Tool
 - System Info
 - Threat Inspection
