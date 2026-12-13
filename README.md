@@ -75,6 +75,7 @@ Shell utilities for system maintenance, troubleshooting, repairs, security inspe
 - Repair Tool
 - System Info
 - Threat Inspection
+- [Unmelder](Mac/Unmelder.sh)
 - Update Fix
 - Wi-Fi Info
 
