@@ -65,6 +65,7 @@ Shell utilities for system maintenance, troubleshooting, repairs, security inspe
 
 - [Data Transfer](Mac/Data_Transfer.sh)
 - DeBloater
+- [File Unlocker](Mac/File_Unlocker.sh) — inspect open processes, clear a Finder lock or restore owner write access on an eligible file or folder.
 - Fun Commands
 - Hardware Diagnostics
 - Installed Apps
