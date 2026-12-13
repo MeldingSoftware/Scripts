@@ -11,8 +11,16 @@ IFS=$'\n\t'
 DESKTOP="${HOME}/Desktop"
 TS="$(date '+%Y-%m-%d_%H-%M-%S')"
 REPORT_HTML="${DESKTOP}/Maintenance_Report_${TS}.html"
+# Main Threat integration 1
+COMBO=0
+if [[ ${1:-} == --main-threat ]]; then
+  [[ ${2:-} =~ ^[0-9]{8}-[0-9]{6}-[0-9]+$ ]] || exit 2
+  COMBO=1
+  REPORT_HTML="$DESKTOP/Maintenance_Report_$2.html"
+fi
 TMPDIR_RUN="$(mktemp -d "/tmp/macos-maint.${TS}.XXXX")"
 
+[[ -d "$TMPDIR_RUN" ]] || exit 1
 US=$'\x1F' # Unit Separator
 TASKS_FILE="${TMPDIR_RUN}/tasks.usv"
 : > "$TASKS_FILE"
@@ -102,6 +110,9 @@ brew_shellenv() {
 # ---------------- One and only password prompt (YOUR prompt) ----------------
 echo
 echo "macOS Maintenance"
+if [[ $COMBO == 1 ]]; then
+  sudo -v || exit 1
+else
 echo "Enter your admin password ONCE. After this, it runs unattended and generates an HTML report."
 read -s -p "Password: " ADMIN_PW
 echo
@@ -113,6 +124,7 @@ if ! printf "%s\n" "$ADMIN_PW" | sudo -S -p "" -v >/dev/null 2>&1; then
   exit 1
 fi
 
+fi
 close_apps_best_effort
 
 # ---------------- Collect summary info (non-sudo) ----------------
@@ -130,13 +142,20 @@ HW_PROC="$(printf "%s\n" "$HW_MINI" | awk -F': ' '/Processor Name/{print $2; exi
 HW_CORES="$(printf "%s\n" "$HW_MINI" | awk -F': ' '/Total Number of Cores/{print $2; exit}')"
 HW_MEM="$(printf "%s\n" "$HW_MINI" | awk -F': ' '/Memory/{print $2; exit}')"
 
-DISK_BEFORE_BYTES="$(df -k / | awk 'NR==2 {print $4*1024}' 2>/dev/null || echo 0)"
+DISK_BEFORE_BYTES="$(df -k / | awk 'NR==2 {printf "%.0f", $4*1024}' 2>/dev/null || echo 0)"
 DISK_BEFORE_GB="$(bytes_to_gb "$DISK_BEFORE_BYTES")"
 
 # ---------------- Privileged tasks inside ONE root shell (no more sudo calls) ----------------
 # We run privileged things here so they can NEVER ask for password again.
 ROOT_OUT="${TMPDIR_RUN}/root_tasks.txt"
-printf "%s\n" "$ADMIN_PW" | sudo -S -p "" bash -s >"$ROOT_OUT" 2>&1 <<'ROOT'
+run_privileged() {
+  if [[ $COMBO == 1 ]]; then
+    sudo /bin/bash -s
+  else
+    sudo -S -p "" bash -s
+  fi
+}
+run_privileged >"$ROOT_OUT" 2>&1 <<'ROOT'
 set -u
 
 echo "=== Updates (softwareupdate) ==="
@@ -161,6 +180,7 @@ else
 fi
 echo
 ROOT
+if [[ $? != 0 && $COMBO == 1 ]]; then echo "Privileged maintenance phase failed."; exit 1; fi
 
 # Record the privileged section outputs into tasks (split into logical tasks)
 # Use the file as excerpt (first 200 lines) per “task” so the report has something.
@@ -272,7 +292,7 @@ FREED_GB="$(bytes_to_gb "$FREED_BYTES")"
 CLEAN_NOTE="User cache freed (best-effort): ${FREED_GB} GB"
 
 # Disk free after
-DISK_AFTER_BYTES="$(df -k / | awk 'NR==2 {print $4*1024}' 2>/dev/null || echo 0)"
+DISK_AFTER_BYTES="$(df -k / | awk 'NR==2 {printf "%.0f", $4*1024}' 2>/dev/null || echo 0)"
 DISK_AFTER_GB="$(bytes_to_gb "$DISK_AFTER_BYTES")"
 DISK_DELTA_BYTES=$((DISK_AFTER_BYTES - DISK_BEFORE_BYTES))
 DISK_DELTA_GB="$(bytes_to_gb "$DISK_DELTA_BYTES")"
@@ -288,6 +308,7 @@ while IFS="$US" read -r _ _ _ status _ _; do
   esac
 done < "$TASKS_FILE"
 
+if [[ $COMBO == 1 ]]; then set -C; fi
 NOW_STR="$(date '+%Y-%m-%d %H:%M:%S')"
 
 {
@@ -450,9 +471,9 @@ cat <<HTML
 </body>
 </html>
 HTML
-} > "$REPORT_HTML"
+} > "$REPORT_HTML" || exit 1
 
-open "$REPORT_HTML" >/dev/null 2>&1 || true
+if [[ $COMBO == 0 ]]; then open "$REPORT_HTML" >/dev/null 2>&1 || true; fi
 echo "Done. Report created:"
 echo "$REPORT_HTML"
 exit 0

@@ -69,6 +69,7 @@ Shell utilities for system maintenance, troubleshooting, repairs, security inspe
 - Hardware Diagnostics
 - Installed Apps
 - Largest Files
+- [Main Threat](Mac/Main_Threat.sh) — runs Maintenance followed by Threat Inspection and opens both reports. Install the complete Mac bundle to include both dependencies.
 - Maintenance
 - Melder
 - Print Spooler Fix

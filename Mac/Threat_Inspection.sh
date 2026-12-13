@@ -16,6 +16,8 @@ set -o pipefail
 VERSION="1.0"
 RECENT_DAYS=30
 NO_OPEN_REPORT=0
+# Main Threat integration 1
+COMBO_TOKEN=""
 
 usage() {
   cat <<'EOF'
@@ -37,6 +39,12 @@ while [[ $# -gt 0 ]]; do
       shift
       [[ $# -gt 0 ]] || { echo "Missing value for --recent-days"; exit 2; }
       RECENT_DAYS="$1"
+      ;;
+    --main-threat)
+      [[ ${2:-} =~ ^[0-9]{8}-[0-9]{6}-[0-9]+$ ]] || exit 2
+      COMBO_TOKEN="$2"
+      NO_OPEN_REPORT=1
+      shift
       ;;
     --no-open-report)
       NO_OPEN_REPORT=1
@@ -68,6 +76,9 @@ if [[ ${EUID:-$(id -u)} -ne 0 ]]; then
   echo "Threat Inspection requires administrator access."
   echo "macOS will prompt for an administrator password."
   echo ""
+  if [[ -n "$COMBO_TOKEN" ]]; then
+    exec sudo /bin/bash "$0" --main-threat "$COMBO_TOKEN" --recent-days "$RECENT_DAYS"
+  fi
   exec sudo /bin/bash "$0" --recent-days "$RECENT_DAYS" $([[ "$NO_OPEN_REPORT" -eq 1 ]] && printf '%s' '--no-open-report')
 fi
 
@@ -94,10 +105,15 @@ mkdir -p "$DESKTOP_DIR" 2>/dev/null || true
 HOSTNAME_SHORT="$(/usr/sbin/scutil --get ComputerName 2>/dev/null || /bin/hostname -s 2>/dev/null || echo "Mac")"
 STARTED_AT="$(/bin/date '+%Y-%m-%d %H:%M:%S')"
 REPORT_DATE="$(/bin/date '+%m-%d-%y')"
+if [[ -n "$COMBO_TOKEN" ]]; then REPORT_DATE="$COMBO_TOKEN"; fi
 REPORT_PATH="$DESKTOP_DIR/Threat Inspection $REPORT_DATE.html"
 
 WORK_DIR="$(/usr/bin/mktemp -d "/tmp/ThreatInspection.XXXXXX")"
-trap 'rm -rf "$WORK_DIR"' EXIT INT TERM HUP
+[[ -d "$WORK_DIR" ]] || exit 1
+REPORT_OUTPUT="$REPORT_PATH"
+if [[ -n "$COMBO_TOKEN" ]]; then REPORT_OUTPUT="$WORK_DIR/report.html"; fi
+trap 'rm -rf "$WORK_DIR"' EXIT
+trap 'exit 130' INT TERM HUP
 
 SEP=$'\037'
 SECTION_IDS=(remote programs persistence background files browsers network security)
@@ -1536,10 +1552,14 @@ printf 'Summary cards count the actual finding rows shown in the report: %s Info
 printf 'This is a targeted technician inspection, not a malware-remediation engine. Review and Warning findings require context and verification.<br>\n'
 printf 'Some browser/privacy-protected locations may be inaccessible without Full Disk Access. No inspected threat item is removed, quarantined, or modified.</div>\n'
 printf '</div></body></html>\n'
-} > "$REPORT_PATH"
+} > "$REPORT_OUTPUT" || exit 1
 
-# Make the report owned by the logged-in user.
-chown "$CONSOLE_USER":staff "$REPORT_PATH" >/dev/null 2>&1 || true
+if [[ -n "$COMBO_TOKEN" ]]; then
+  # Publish with the signed-in user's permissions and never replace an existing report.
+  sudo -u "$CONSOLE_USER" /bin/bash -c 'umask 077; set -C; /bin/cat > "$1"' _ "$REPORT_PATH" < "$REPORT_OUTPUT" || exit 1
+else
+  chown "$CONSOLE_USER":staff "$REPORT_PATH" >/dev/null 2>&1 || true
+fi
 
 echo ""
 echo "Threat Inspection complete"
