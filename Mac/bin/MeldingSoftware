@@ -24,7 +24,7 @@ run_script() {
     echo "Missing script: $script"
     echo "Expected location: $path"
     echo ""
-    echo "Try running option 13 to update/reinstall scripts."
+    echo "Try running option 14 to update/reinstall scripts."
     pause
     return
   fi
@@ -144,8 +144,9 @@ while true; do
   echo " 10) Threat Inspection"
   echo " 11) Update Fix"
   echo " 12) Wi-Fi Info"
-  echo " 13) Update MeldingSoftware"
-  echo " 14) Uninstall MeldingSoftware"
+  echo " 13) Hardware Diagnostics"
+  echo " 14) Update MeldingSoftware"
+  echo " 15) Uninstall MeldingSoftware"
   echo ""
   read -r -p "Enter a number: " choice </dev/tty || choice=""
 
@@ -163,8 +164,9 @@ while true; do
     10) run_script "Threat_Inspection.sh" ;;
     11) run_script "Update_Fix.sh" ;;
     12) run_script "Wi-Fi_Info.sh" ;;
-    13) update_meldingsoftware ;;
-    14) uninstall_meldingsoftware ;;
+    13) run_script "Hardware_Diagnostics.sh" ;;
+    14) update_meldingsoftware ;;
+    15) uninstall_meldingsoftware ;;
     *) echo "Invalid choice."; sleep 1 ;;
   esac
 done

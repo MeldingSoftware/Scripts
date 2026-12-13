@@ -65,6 +65,7 @@ Shell utilities for system maintenance, troubleshooting, repairs, security inspe
 
 - DeBloater
 - Fun Commands
+- Hardware Diagnostics
 - Installed Apps
 - Largest Files
 - Maintenance
