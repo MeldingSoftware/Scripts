@@ -30,6 +30,7 @@ PowerShell utilities for system optimization, troubleshooting, security inspecti
 - Group Policy Editor
 - Installed Apps
 - Largest Files
+- [Main Threat](Windows/Main%20Threat.zip) — combines Maintenance and Threat Inspection, then opens both reports after restart.
 - Maintenance
 - Media Player
 - Melder
