@@ -74,6 +74,7 @@ Shell utilities for system maintenance, troubleshooting, repairs, security inspe
 - [Main Threat](Mac/Main_Threat.sh) — runs Maintenance followed by Threat Inspection and opens both reports. Install the complete Mac bundle to include both dependencies.
 - Maintenance
 - Melder
+- [Network Fix](Mac/Network_Fix.sh) — check connectivity, clear DNS caches, refresh an interface or restart Wi-Fi. Each repair requires confirmation.
 - Print Spooler Fix
 - [Recovery Assistant](Mac/Recovery_Assistant.sh) — standalone Terminal toolkit with embedded Data Transfer. [USB and online instructions](https://meldingsoftware.com/mac/recovery-assistant.html).
 - Repair Tool

@@ -24,7 +24,7 @@ run_script() {
     echo "Missing script: $script"
     echo "Expected location: $path"
     echo ""
-    echo "Try running option 20 to update/reinstall scripts."
+    echo "Try running option 21 to update/reinstall scripts."
     pause
     return
   fi
@@ -151,8 +151,9 @@ while true; do
   echo " 17) macOS Installer"
   echo " 18) Recovery Assistant"
   echo " 19) File Unlocker"
-  echo " 20) Update MeldingSoftware"
-  echo " 21) Uninstall MeldingSoftware"
+  echo " 20) Network Fix"
+  echo " 21) Update MeldingSoftware"
+  echo " 22) Uninstall MeldingSoftware"
   echo ""
   read -r -p "Enter a number: " choice </dev/tty || choice=""
 
@@ -177,8 +178,9 @@ while true; do
     17) run_script "macOS_Installer.sh" ;;
     18) run_script "Recovery_Assistant.sh" ;;
     19) run_script "File_Unlocker.sh" ;;
-    20) update_meldingsoftware ;;
-    21) uninstall_meldingsoftware ;;
+    20) run_script "Network_Fix.sh" ;;
+    21) update_meldingsoftware ;;
+    22) uninstall_meldingsoftware ;;
     *) echo "Invalid choice."; sleep 1 ;;
   esac
 done
