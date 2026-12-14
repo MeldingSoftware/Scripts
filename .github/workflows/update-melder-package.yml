@@ -30,15 +30,16 @@ jobs:
           unzip -q "Windows/Melder.zip" -d "$WORK"
 
           patch -d "$WORK" -p0 < ".github/melder-update-20261214/Melder.patch"
-          patch -d "$WORK" -p0 < ".github/melder-update-20261214/ReadMe.patch"
+          sed '1s|^--- Read Me.txt$|--- "Read Me.txt"|;2s|^+++ Read Me.txt$|+++ "Read Me.txt"|' ".github/melder-update-20261214/ReadMe.patch" | patch -d "$WORK" -p0
 
           python3 - <<'PY'
           import base64
           import json
+          import os
           from pathlib import Path
 
           repo = Path(".")
-          work = Path(__import__("os").environ["RUNNER_TEMP"]) / "melder-package"
+          work = Path(os.environ["RUNNER_TEMP"]) / "melder-package"
           icon_dir = work / "Images" / "Diagnostic"
           icon_dir.mkdir(parents=True, exist_ok=True)
 
